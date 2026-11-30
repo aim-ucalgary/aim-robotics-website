@@ -8,11 +8,11 @@ intro: >
 # To add a research topic, add a new entry below and put its image in /public.
 # `image` is optional — topics without one show an "Image coming soon" placeholder.
 topics:
-  - id: multi-robot-coordination
-    title: "Multi-Robot Coordination & Strategy"
+  - id: autonomous-machine-software
+    title: "Autonomous Machine Software"
     image: "bisector pathfinding.png" # placeholder image
-    imageAlt: "Path planning diagram for multiple robots"
-    href: "https://ssl.robocup.org/wp-content/uploads/2025/04/2025_TDP_First-Order.pdf"
+    imageAlt: "Autonomous Machine Software"
+    href: "https://drive.google.com/file/d/1Muv2VWI0ewZFTZ_x3E2pbmIluquS1Uzi/view?usp=drive_link"
 
   # - id: motion-planning
   #   title: "Motion Planning & Control"
