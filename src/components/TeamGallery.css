@@ -1,0 +1,230 @@
+/* Team photos: full team, executives (group + portraits), subteam slideshow.
+   Sits inside the crimson Teams band, so frames are black and text is light. */
+.team-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 9vh, 6rem);
+  margin-top: clamp(4rem, 10vh, 6.5rem);
+}
+
+.team-gallery__block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.team-gallery__block > figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0;
+}
+
+.team-gallery__label {
+  align-self: center;
+}
+
+/* ---------- Photo frames ---------- */
+.team-gallery__frame {
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--black);
+  background: var(--black);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Full team: shown whole, at its own shape. */
+.team-gallery__frame--full {
+  max-width: 60rem;
+}
+
+.team-gallery__frame--full .team-gallery__image {
+  height: auto;
+}
+
+/* Group photos and slides: wide 3:2 frame. */
+.team-gallery__frame--wide {
+  max-width: 60rem;
+  aspect-ratio: 3 / 2;
+}
+
+/* Executive portraits: 3:4. */
+.team-gallery__frame--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.team-gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-gallery__frame--full .team-gallery__placeholder {
+  aspect-ratio: 1;
+}
+
+.team-gallery__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #a8a8a8;
+}
+
+/* ---------- Executive portraits ---------- */
+/* Centered wrap so a short last row sits in the middle, not hugging the left. */
+.team-gallery__execs {
+  --exec-columns: 7;
+  --exec-gap: clamp(0.75rem, 1.6vw, 1.25rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem var(--exec-gap);
+  width: 100%;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-gallery__exec {
+  flex: 0 0 calc((100% - (var(--exec-columns) - 1) * var(--exec-gap)) / var(--exec-columns));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.team-gallery__exec .team-gallery__frame {
+  margin-bottom: 0.5rem;
+}
+
+.team-gallery__name {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.team-gallery__role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--aim-gold-pale);
+}
+
+/* ---------- Subteam slideshow ---------- */
+.team-gallery__slideshow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+}
+
+.team-gallery__slides {
+  position: relative;
+}
+
+.team-gallery__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-precise);
+}
+
+.team-gallery__slide.is-active {
+  opacity: 1;
+}
+
+/* Every name sits in the same grid cell so they cross-fade in place. */
+.team-gallery__slide-caption {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.team-gallery__slide-name {
+  grid-area: 1 / 1;
+  opacity: 0;
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--white);
+  transition: opacity 700ms var(--ease-precise);
+}
+
+.team-gallery__slide-name.is-active {
+  opacity: 1;
+}
+
+.team-gallery__dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* 44px tap target around a small visible dot. */
+.team-gallery__dot {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.team-gallery__dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: background-color var(--duration-fast) var(--ease-precise);
+}
+
+.team-gallery__dot.is-active::before {
+  background: var(--white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .team-gallery__execs {
+    --exec-columns: 4;
+  }
+}
+
+@media (max-width: 560px) {
+  .team-gallery__execs {
+    --exec-columns: 2;
+  }
+
+  .team-gallery__name {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-gallery__slide,
+  .team-gallery__slide-name {
+    transition: none;
+  }
+}

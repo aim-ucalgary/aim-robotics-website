@@ -127,12 +127,44 @@ export interface SubTeam {
   tag: string;
 }
 
+/** A single photo slot. An empty `photo` shows a placeholder. */
+export interface TeamPhotoBlock {
+  label: string;
+  photo?: string;
+  alt?: string;
+}
+
+export interface Executive {
+  name: string;
+  role?: string;
+  photo?: string;
+}
+
+export interface ExecutivesBlock extends TeamPhotoBlock {
+  members: Executive[];
+}
+
+export interface SubteamSlide {
+  name: string;
+  photo?: string;
+}
+
+export interface SubteamSlides {
+  label: string;
+  /** Milliseconds between slides. */
+  interval?: number;
+  slides: SubteamSlide[];
+}
+
 export interface TeamsContent {
   sectionLabel: string;
   heading: string;
   intro: string;
   subteams: SubTeam[];
   centerLabel: string;
+  fullTeam?: TeamPhotoBlock;
+  executives?: ExecutivesBlock;
+  subteamSlides?: SubteamSlides;
 }
 
 //Sponsor

@@ -1,5 +1,6 @@
 import SectionLabel from "../components/SectionLabel";
 import TechnicalLabel from "../components/TechnicalLabel";
+import TeamGallery from "../components/TeamGallery";
 import { teams } from "../content/loader";
 import "./SubTeams.css";
 
@@ -39,6 +40,12 @@ function SubTeams() {
             ))}
           </div>
         </div>
+
+        <TeamGallery
+          fullTeam={teams.fullTeam}
+          executives={teams.executives}
+          subteamSlides={teams.subteamSlides}
+        />
       </div>
     </section>
   );
