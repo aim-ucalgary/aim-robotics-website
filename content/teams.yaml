@@ -25,3 +25,51 @@ subteams:
     tag: "Administrative"
 
 centerLabel: "AIM ROBOT"
+
+# ---------- Team photos (shown under the subteam diagram) ----------
+# Photos live in /public/team_photos_cropped. A photo that is missing or left
+# blank shows a "Photo coming soon" placeholder, so slots can be filled later.
+fullTeam:
+  label: "THE FULL TEAM"
+  photo: "team_photos_cropped/full_team.png"
+  alt: "The full AIM team"
+
+executives:
+  label: "EXECUTIVES"
+  photo: "team_photos_cropped/executives/executives.png"
+  alt: "The AIM executive team"
+  # One entry per executive, shown left to right under the group photo.
+  # Replace [Name] with their name. `role` is optional.
+  members:
+    - name: "Azfar Anjum"
+      role: "Captain"
+      photo: "team_photos_cropped/executives/photo1.png"
+    - name: "Daljit Nijjar"
+      role: "Electrical Lead"
+      photo: "team_photos_cropped/executives/photo2.png"
+    - name: "Joshua Aluko"
+      role: "Electrical Lead"
+      photo: "team_photos_cropped/executives/photo3.png"
+    - name: "Shaheer Wasif"
+      role: "Administrative Lead"
+      photo: "team_photos_cropped/executives/photo4.png"
+    - name: "Aaron Arellano"
+      role: "Software & AI Lead"
+      photo: "team_photos_cropped/executives/photo5.png" # photo5.png isn't in the folder yet
+    - name: "Aiden Alexandru"
+      role: "Mechanical Lead"
+      photo: ""
+
+# Slideshow: one slide per subteam, moving to the next every `interval` milliseconds.
+subteamSlides:
+  label: "SUBTEAMS"
+  interval: 3000
+  slides:
+    - name: "Software & AI"
+      photo: "team_photos_cropped/software.png"
+    - name: "Mechanical"
+      photo: "team_photos_cropped/mechanical.png"
+    - name: "Electrical"
+      photo: "team_photos_cropped/electrical.png"
+    - name: "Administrative"
+      photo: "team_photos_cropped/administrative.png"
