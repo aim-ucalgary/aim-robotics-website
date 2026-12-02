@@ -42,22 +42,22 @@ executives:
   # Replace [Name] with their name. `role` is optional.
   members:
     - name: "Azfar Anjum"
-      role: ""
+      role: "Captain"
       photo: "team_photos_cropped/executives/photo1.png"
     - name: "Daljit Nijjar"
-      role: ""
+      role: "Electrical Lead"
       photo: "team_photos_cropped/executives/photo2.png"
     - name: "Joshua Aluko"
-      role: ""
+      role: "Electrical Lead"
       photo: "team_photos_cropped/executives/photo3.png"
     - name: "Shaheer Wasif"
-      role: ""
+      role: "Administrative Lead"
       photo: "team_photos_cropped/executives/photo4.png"
     - name: "Aaron Arellano"
-      role: ""
+      role: "Software & AI Lead"
       photo: "team_photos_cropped/executives/photo5.png" # photo5.png isn't in the folder yet
     - name: "Aiden Alexandru"
-      role: ""
+      role: "Mechanical Lead"
       photo: ""
 
 # Slideshow: one slide per subteam, moving to the next every `interval` milliseconds.

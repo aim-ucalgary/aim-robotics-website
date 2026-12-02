@@ -7,6 +7,9 @@ links:
   - id: engineering
     label: "Engineering"
     href: "#engineering"
+  - id: research
+    label: "Research"
+    href: "#research"
   - id: teams
     label: "Teams"
     href: "#teams"

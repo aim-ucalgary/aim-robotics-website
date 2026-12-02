@@ -39,7 +39,7 @@
 
 /* Full team: shown whole, at its own shape. */
 .team-gallery__frame--full {
-  max-width: 60rem;
+  max-width: 50rem;
 }
 
 .team-gallery__frame--full .team-gallery__image {
@@ -48,7 +48,7 @@
 
 /* Group photos and slides: wide 3:2 frame. */
 .team-gallery__frame--wide {
-  max-width: 60rem;
+  max-width: 50rem;
   aspect-ratio: 3 / 2;
 }
 
@@ -131,12 +131,13 @@
 
 /* ---------- Subteam slideshow ---------- */
 .team-gallery__slideshow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 50rem;
+    margin: 0 auto;
 }
 
 .team-gallery__slides {
