@@ -2,7 +2,7 @@
   border-top: 4px solid var(--aim-red);
   background: var(--off-black);
   color: var(--charcoal);
-  padding-block: clamp(3rem, 8vw, 5rem) clamp(2rem, 5vw, 3rem);
+  padding-top: clamp(3rem, 8vw, 5rem);
 }
 
 .footer__inner {
@@ -88,6 +88,25 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
+}
+
+/* Closing artwork: sits flush with the bottom of the page. */
+.footer__wheel {
+  height: clamp(120px, 18vw, 260px);
+  margin-top: clamp(2rem, 5vw, 3rem);
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    var(--aim-red) 0%,
+    var(--aim-red-dim) 40%,
+    var(--off-black) 100%
+  );
+}
+
+.footer__wheel img {
+  width: clamp(280px, 42vw, 620px);
+  height: auto;
+  margin: clamp(8px, 1.2vw, 18px) auto 0;
 }
 
 @media (max-width: 860px) {

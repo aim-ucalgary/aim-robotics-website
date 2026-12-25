@@ -32,6 +32,11 @@ function Footer() {
           © {Math.max(footer.startYear, year)} {footer.copyrightHolder}
         </p>
       </div>
+
+      {/* Decorative: top of the AIM omniwheel, cut off by the bottom of the page. */}
+      <div className="footer__wheel" aria-hidden="true">
+        <img src="/omniwheel-cutout.png" alt="" width={790} height={766} loading="lazy" />
+      </div>
     </footer>
   );
 }

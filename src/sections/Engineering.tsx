@@ -40,11 +40,13 @@ function Engineering() {
           ))}
         </ul>
 
-        <div className="projects">
-          {engineering.projects.map((project, index) => (
-            <ProjectFeature key={project.id} project={project} reversed={index % 2 === 1} />
-          ))}
-        </div>
+      </div>
+
+      {/* Outside the container so each band spans the full page width. */}
+      <div className="projects">
+        {engineering.projects.map((project, index) => (
+          <ProjectFeature key={project.id} project={project} reversed={index % 2 === 1} />
+        ))}
       </div>
     </section>
   );

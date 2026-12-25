@@ -1,80 +1,144 @@
 .project-feature {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
+  --fade-direction: to right;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
   align-items: center;
-  padding-block: clamp(3rem, 7vh, 5rem);
-  border-top: 1px solid var(--line);
+  min-height: clamp(520px, 42vw, 720px);
+  background: var(--black);
 }
 
 .project-feature--reversed {
-  grid-template-columns: 1fr 1.2fr;
+  --fade-direction: to left;
 }
 
-.project-feature--reversed .project-feature__media-figure {
-  order: 2;
-}
-
-.project-feature__media-figure {
-  min-width: 0;
-  margin: 0;
-}
-
+/* No z-index here: a stacking context would stop inverted images blending with the band. */
 .project-feature__media {
-  aspect-ratio: 4 / 3;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 70%;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--off-white);
-  border: 1px solid var(--line-strong);
 }
 
-.project-feature__media--contain {
-  aspect-ratio: auto;
+.project-feature--reversed .project-feature__media {
+  inset: 0 auto 0 0;
 }
 
-.project-feature__media-source {
-  margin-top: 0.625rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+.project-feature__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--fade-direction),
+    var(--black) 0%,
+    rgb(11 11 11 / 0.92) 25%,
+    rgb(11 11 11 / 0.45) 42%,
+    transparent 62%
+  );
 }
 
-.project-feature__media-source a {
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.2em;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
+.project-feature__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
 
-.project-feature__media-source a:hover {
-  color: var(--aim-gold);
-  text-decoration-color: currentColor;
+.project-feature--reversed .project-feature__image {
+  object-position: left center;
 }
 
-.project-feature__media-label {
+/* Diagrams: shown whole, beside the text, with only a light fade on the inner edge. */
+.project-feature--contain .project-feature__media {
+  width: 52%;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+.project-feature--contain .project-feature__media::after {
+  background: linear-gradient(var(--fade-direction), var(--black) 0%, transparent 30%);
+}
+
+.project-feature--contain .project-feature__image {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Turns a white-background diagram dark; screen drops its black into the band colour. */
+.project-feature__image--invert {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+.project-feature__placeholder {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  text-align: center;
-  padding: 1rem;
+}
+
+.project-feature__source {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem 0.6rem;
+  background: rgb(11 11 11 / 0.8);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.project-feature--reversed .project-feature__source {
+  right: auto;
+  left: 0.75rem;
+}
+
+.project-feature__source a {
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.project-feature__source a:hover {
+  color: var(--aim-gold);
+  text-decoration: underline;
+}
+
+.project-feature__inner {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  pointer-events: none; /* keeps the source link clickable beneath the empty half */
 }
 
 .project-feature__body {
+  width: 40%;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.project-feature--reversed .project-feature__body {
+  margin-left: auto;
+}
+
+.project-feature__meta {
+  display: flex;
+  align-items: baseline;
   gap: 0.75rem;
 }
 
 .project-feature__number {
   font-family: var(--font-condensed);
-  font-size: 2.5rem;
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
   color: var(--aim-gold);
@@ -83,36 +147,55 @@
 .project-feature__title {
   font-family: var(--font-condensed);
   font-weight: 800;
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
   line-height: 1;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .project-feature__description {
-  color: var(--charcoal);
+  color: var(--ink);
   max-width: 52ch;
 }
 
+/* Stacked: image on top fading down into the text. */
 @media (max-width: 860px) {
   .project-feature,
   .project-feature--reversed {
-    grid-template-columns: 1fr;
+    --fade-direction: to top;
+    display: block;
+    min-height: 0;
   }
 
-  .project-feature--reversed .project-feature__media-figure {
-    order: 0;
+  .project-feature .project-feature__media,
+  .project-feature--reversed .project-feature__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
-}
 
-.project-feature__media-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+  .project-feature__media::after {
+    background: linear-gradient(var(--fade-direction), var(--black) 0%, transparent 40%);
+  }
 
-.project-feature__media-image--contain {
-  height: auto;
-  object-fit: contain;
+  .project-feature--contain .project-feature__media::after {
+    display: none;
+  }
+
+  .project-feature__source,
+  .project-feature--reversed .project-feature__source {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
+    left: auto;
+  }
+
+  .project-feature__inner {
+    padding-block: 1rem 3.5rem;
+  }
+
+  .project-feature__body {
+    width: 100%;
+  }
 }

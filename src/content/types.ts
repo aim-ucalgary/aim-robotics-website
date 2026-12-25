@@ -86,6 +86,8 @@ export interface EngineeringProject {
   mediaLabel: string;
   mediaImage?: string;
   mediaFit?: "cover" | "contain";
+  /** Turns a white-background diagram dark so it blends into the page. */
+  mediaInvert?: boolean;
   mediaSource?: {
     label: string;
     href: string;
