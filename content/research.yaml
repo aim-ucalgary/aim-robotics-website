@@ -6,25 +6,25 @@ intro: >
   fast, precise motion on the field.
 
 # To add a research topic, add a new entry below and put its image in /public.
-# `image` is optional — topics without one show an "Image coming soon" placeholder.
+# Topics are shown in groups of three: one large card, then two small ones.
+# Extra groups are reached by scrolling sideways.
+#   image        optional; topics without one show "Image coming soon"
+#   description  optional; shown on large cards only (1st, 4th, 7th, ...)
+#   href         optional; adds "Read the paper" and makes the card clickable
 topics:
   - id: multi-robot-coordination
     title: "Multi-Robot Coordination & Strategy"
+    description: "Robots make optimized decisions based on the evolving game state."
     image: "bisector pathfinding.png" # placeholder image
     imageAlt: "Path planning diagram for multiple robots"
     href: "https://ssl.robocup.org/wp-content/uploads/2025/04/2025_TDP_First-Order.pdf"
 
-  # - id: motion-planning
-  #   title: "Motion Planning & Control"
-  #   image: "omniwheels.png" # placeholder image
-  #   imageAlt: "Omnidirectional robot wheels"
+  - id: motion-planning
+    title: "Motion Planning & Control"
+    image: "omniwheels.png" # placeholder image
+    imageAlt: "Omnidirectional robot wheel"
 
-  # - id: motion-planning
-  #   title: "Motion Planning & Control"
-  #   image: "omniwheels.png" # placeholder image
-  #   imageAlt: "Omnidirectional robot wheels"
-  
-  # - id: motion-planning
-  #   title: "Motion Planning & Control"
-  #   image: "omniwheels.png" # placeholder image
-  #   imageAlt: "Omnidirectional robot wheels"
+  - id: custom-electronics
+    title: "Custom Electronics"
+    image: "devices/Dev_board_layout.png"
+    imageAlt: "Development board layout diagram"

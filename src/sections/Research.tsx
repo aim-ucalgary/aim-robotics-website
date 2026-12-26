@@ -6,7 +6,10 @@ import "./Research.css";
 /** Full web addresses open in a new tab; paths like "/research/x" stay on the AIM site. */
 const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
-/** 05 / Research — intro line, then a horizontally scrollable row of research topics. */
+/** Topics repeat in groups: one large card followed by two small ones. */
+const GROUP_SIZE = 3;
+
+/** 05 / Research — image cards in groups of three; further groups scroll sideways. */
 function Research() {
   const trackRef = useRef<HTMLUListElement | null>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -34,9 +37,9 @@ function Research() {
   const scroll = (direction: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
-    const card = track.querySelector<HTMLElement>(".research__card");
-    const step = card ? card.offsetWidth + 24 : track.clientWidth * 0.8;
-    track.scrollBy({ left: step * direction, behavior: "smooth" });
+    // One group fills the track, so a full step is its width plus the gap.
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: (track.clientWidth + gap) * direction, behavior: "smooth" });
   };
 
   return (
@@ -45,59 +48,39 @@ function Research() {
         <SectionLabel>{research.sectionLabel}</SectionLabel>
 
         <div className="research__top reveal">
-          <div>
-            <h2 id="research-heading" className="research__heading">
-              {research.heading}
-            </h2>
-            <p className="research__intro">{research.intro}</p>
-          </div>
-
-          <div className="research__controls">
-            <button
-              type="button"
-              className="research__arrow"
-              onClick={() => scroll(-1)}
-              disabled={!canPrev}
-              aria-label="Scroll research topics left"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="research__arrow"
-              onClick={() => scroll(1)}
-              disabled={!canNext}
-              aria-label="Scroll research topics right"
-            >
-              →
-            </button>
-          </div>
+          <h2 id="research-heading" className="research__heading">
+            {research.heading}
+          </h2>
+          <p className="research__intro">{research.intro}</p>
         </div>
 
         <ul ref={trackRef} className="research__track reveal" tabIndex={0} aria-label="Research topics">
           {research.topics.map((topic, index) => {
-            const figure = `FIG. ${String(index + 1).padStart(2, "0")}`;
+            const isLarge = index % GROUP_SIZE === 0;
             const external = topic.href ? isExternal(topic.href) : false;
 
             const card = (
               <>
-                <div className="research__media">
-                  {topic.image ? (
-                    <img
-                      src={topic.image}
-                      alt={topic.imageAlt ?? topic.title}
-                      className="research__image"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="research__placeholder">Image coming soon</span>
-                  )}
-                </div>
+                {topic.image ? (
+                  <img
+                    src={topic.image}
+                    alt={topic.imageAlt ?? topic.title}
+                    className="research__image"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="research__placeholder">Image coming soon</span>
+                )}
                 <div className="research__caption">
-                  <span className="research__figure">
-                    {topic.tag ? `${figure} · ${topic.tag}` : figure}
-                  </span>
                   <h3 className="research__title">{topic.title}</h3>
+                  {isLarge && topic.description ? (
+                    <p className="research__description">{topic.description}</p>
+                  ) : null}
+                  {topic.href ? (
+                    <span className="research__cta">
+                      Read the paper <span aria-hidden="true">↗</span>
+                    </span>
+                  ) : null}
                 </div>
               </>
             );
@@ -120,6 +103,30 @@ function Research() {
             );
           })}
         </ul>
+
+        {/* Only needed once there are more topics than fit in one group. */}
+        {canPrev || canNext ? (
+          <div className="research__controls">
+            <button
+              type="button"
+              className="research__arrow"
+              onClick={() => scroll(-1)}
+              disabled={!canPrev}
+              aria-label="Scroll research topics left"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="research__arrow"
+              onClick={() => scroll(1)}
+              disabled={!canNext}
+              aria-label="Scroll research topics right"
+            >
+              →
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
